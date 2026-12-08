@@ -55,11 +55,24 @@ flutter test
 flutter build linux --release
 ```
 
-### التثبيت على Arch Linux
+### التثبيت وبناء حزم لينكس محلياً
 
-يتضمن المشروع ملفات الحزمة والخدمة ضمن [`packaging/arch`](packaging/arch):
+يتضمن المشروع ملفات الحزم تحت [`packaging`](packaging) لبناء حزم التوزيعات محلياً عبر [`packaging/linux/build-packages.sh`](packaging/linux/build-packages.sh):
+
+- **Arch Linux** (`.pkg.tar.zst`) — عبر `makepkg`
+- **Debian / Ubuntu** (`.deb`) — عبر `dpkg-deb`
+- **Fedora / RHEL / openSUSE** (`.rpm`) — عبر `rpmbuild`
+- **AppImage** (`.AppImage`) — عبر `appimagetool`
+- **حزمة محمولة** (`.tar.gz`) — مع سكربتَي `install.sh` و`uninstall.sh`
 
 ```bash
+# بناء جميع حزم لينكس محلياً داخل packaging/dist/
+./packaging/linux/build-packages.sh
+
+# أو بناء صيغ محددة فقط (مع إعادة استخدام ثنائيات الإصدار الحالية)
+./packaging/linux/build-packages.sh --no-build --formats deb,rpm,appimage,tar
+
+# أو بناء وتثبيت حزمة Arch Linux مباشرة
 cd packaging/arch
 makepkg -si
 
@@ -116,11 +129,24 @@ flutter test
 flutter build linux --release
 ```
 
-### Arch Linux Packaging
+### Linux Packaging (Local Builds)
 
-Packaging files and systemd user unit are provided in [`packaging/arch`](packaging/arch):
+Packaging files and scripts live under [`packaging`](packaging). You can build all Linux release packages locally into `packaging/dist/` using [`packaging/linux/build-packages.sh`](packaging/linux/build-packages.sh):
+
+- **Arch Linux** (`.pkg.tar.zst`) via `makepkg`
+- **Debian / Ubuntu** (`.deb`) via `dpkg-deb`
+- **Fedora / RHEL / openSUSE** (`.rpm`) via `rpmbuild`
+- **AppImage** (`.AppImage`) via `appimagetool`
+- **Portable Tarball** (`.tar.gz`) with `install.sh` and `uninstall.sh`
 
 ```bash
+# Build all Linux packages locally into packaging/dist/
+./packaging/linux/build-packages.sh
+
+# Or build specific formats (reusing existing release binaries)
+./packaging/linux/build-packages.sh --no-build --formats deb,rpm,appimage,tar
+
+# Or build and install the Arch Linux package directly
 cd packaging/arch
 makepkg -si
 
