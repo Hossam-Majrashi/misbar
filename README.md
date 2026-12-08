@@ -7,6 +7,10 @@
   <p>
     <strong>Linux CLI tool manager to inspect, install via interactive PTY, track files, check updates, and cleanly uninstall curl, npm, npx, and git tools.</strong>
   </p>
+  <br />
+  <img src="assets/1.png" alt="Misbar Dashboard" width="760" />
+  <br /><br />
+  <img src="assets/2.png" alt="Misbar Install Wizard" width="760" />
 </div>
 
 ---
