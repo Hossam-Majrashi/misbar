@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Misbar">
+  <title>Misbar</title>
+  <!-- Left folded wing: outer pillar rising from chamfered chisel foot to flat bevel crown, folding down to center apex -->
+  <polygon fill="#14B8A6" points="10,93 26,15 49,15 64,49 64,81 40,39 29,107"/>
+  <!-- Right folded wing: mirrored ArtCraft-style architectural fold with slight shadow plane -->
+  <polygon fill="#0D9488" points="118,93 102,15 79,15 64,49 64,81 88,39 99,107"/>
+  <!-- Crisp top-fold bridge bevel linking left & right crowns into unified probe arrowhead -->
+  <polygon fill="#2DD4BF" points="26,15 49,15 64,49 79,15 102,15 88,39 64,81 40,39"/>
+  <!-- Re-cut central dark-teal precision fold crease on the right inner slope for origami depth -->
+  <polygon fill="#0F766E" points="64,49 79,15 102,15 88,39 64,81"/>
+  <!-- Floating probe target diamond beneath the probe tip (scanned binary / tracked path beacon) -->
+  <polygon fill="#4E7BFB" points="64,86 77,100 64,114 51,100"/>
+  <polygon fill="#7CA3FF" points="64,86 77,100 64,100"/>
+  <polygon fill="#3B63D6" points="51,100 64,100 64,114"/>
+</svg>

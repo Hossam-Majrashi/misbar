@@ -1,0 +1,33 @@
+[package]
+name = "misbar-daemon"
+version = "0.1.0"
+edition = "2024"
+description = "Rust core engine and background daemon for Misbar (Linux curl-installer tool manager)"
+
+[lib]
+name = "misbar_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "misbar-daemon"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+hex = "0.4"
+ksni = "0.2"
+libc = "0.2"
+notify = "8.0"
+notify-rust = "4.11"
+portable-pty = "0.8"
+regex = "1.11"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tokio = { version = "1.43", features = ["full"] }
+
+[dev-dependencies]
+tempfile = "3.15"

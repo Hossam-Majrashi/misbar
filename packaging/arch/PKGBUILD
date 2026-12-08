@@ -1,0 +1,79 @@
+# Maintainer: Hossam Hassan Majrashi <Hossam.Majrashi@gmail.com>
+pkgname=misbar
+pkgver=1.0.0
+pkgrel=3
+pkgdesc="Linux curl/npm/git tool tracker, interactive PTY installer, updater, and safe uninstaller"
+arch=('x86_64')
+url="https://hossam-majrashi.github.io/Works/"
+license=('MIT')
+depends=('gtk3' 'sqlite' 'curl' 'libnotify' 'xdg-utils' 'hicolor-icon-theme')
+optdepends=(
+  'npm: preview and install npm/npx packages'
+  'git: install and update git-based tools'
+)
+makedepends=('cargo' 'rust')
+options=('!strip' '!debug' '!lto')
+source=('misbar.desktop' 'misbar-daemon.service')
+sha256sums=('SKIP' 'SKIP')
+
+_repo_root() {
+  realpath "${startdir}/../.."
+}
+
+_find_flutter() {
+  if command -v flutter >/dev/null 2>&1; then
+    command -v flutter
+  elif [ -x "${HOME}/flutter/bin/flutter" ]; then
+    printf '%s\n' "${HOME}/flutter/bin/flutter"
+  else
+    printf 'flutter binary not found in PATH or ~/flutter/bin\n' >&2
+    return 1
+  fi
+}
+
+build() {
+  local root
+  root="$(_repo_root)"
+  local flutter_bin
+  flutter_bin="$(_find_flutter)"
+
+  # Prevent makepkg CFLAGS/LDFLAGS (such as -flto=auto) from breaking C/asm static archives in ring & libsqlite3-sys
+  env -u CFLAGS -u CXXFLAGS -u LDFLAGS -u LTOFLAGS \
+    cargo build --release --manifest-path "${root}/rust/Cargo.toml"
+
+  pushd "${root}" >/dev/null
+  "${flutter_bin}" pub get
+  "${flutter_bin}" build linux --release
+  popd >/dev/null
+}
+
+package() {
+  local root
+  root="$(_repo_root)"
+  local bundle_dir="${root}/build/linux/x64/release/bundle"
+
+  # 1. Flutter Linux release bundle under /opt/misbar
+  install -dm755 "${pkgdir}/opt/misbar"
+  cp -a "${bundle_dir}/." "${pkgdir}/opt/misbar/"
+
+  # 2. Launcher wrapper in /usr/bin/misbar + Rust daemon binary in /usr/bin/misbar-daemon
+  install -dm755 "${pkgdir}/usr/bin"
+  cat > "${pkgdir}/usr/bin/misbar" <<'EOF'
+#!/bin/sh
+exec /opt/misbar/misbar "$@"
+EOF
+  chmod 755 "${pkgdir}/usr/bin/misbar"
+  install -Dm755 "${root}/rust/target/release/misbar-daemon" "${pkgdir}/usr/bin/misbar-daemon"
+
+  # 3. Desktop entry and user systemd service
+  install -Dm644 "${srcdir}/misbar.desktop" "${pkgdir}/usr/share/applications/misbar.desktop"
+  install -Dm644 "${srcdir}/misbar-daemon.service" "${pkgdir}/usr/lib/systemd/user/misbar-daemon.service"
+
+  # 4. ArtCraft-style vector & raster icons in hicolor theme
+  install -Dm644 "${root}/assets/icons/misbar.svg" \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/misbar.svg"
+  for sz in 16 24 32 48 64 128 256 512; do
+    install -Dm644 "${root}/assets/icons/misbar_${sz}.png" \
+      "${pkgdir}/usr/share/icons/hicolor/${sz}x${sz}/apps/misbar.png"
+  done
+}

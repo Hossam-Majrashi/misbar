@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Misbar
+Name[ar]=مسبار
+GenericName=Curl & CLI Tool Manager
+GenericName[ar]=مدير أدوات التثبيت عبر الطرفية
+Comment=Track, inspect, update, and cleanly uninstall curl, npm, npx, and git tools on Linux
+Comment[ar]=تتبّع وتشغيل وتحديث وإزالة الأدوات المثبّتة بأوامر curl وnpm وgit على لينكس
+Exec=/usr/bin/misbar %u
+TryExec=/usr/bin/misbar
+Icon=misbar
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.m.misbar
+Categories=System;Settings;PackageManager;
+Keywords=curl;npm;npx;installer;updater;package;cli;

@@ -1,0 +1,11 @@
+[Unit]
+Description=Misbar background update watcher & system tray daemon
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/misbar-daemon --ui-bin /usr/bin/misbar
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
